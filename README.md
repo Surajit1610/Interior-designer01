@@ -35,7 +35,7 @@ The demo validates input in the browser without sending or saving entries. To co
 
 ## Concept imagery
 
-The built-in ImageGen tool created the concept visualizations. The originals were converted to WebP, with three contact sheets cropped into individual frames. Replace these assets and the example email when studio material becomes available. The studio image is a workspace visualization. The homepage leaves room to add a matched transformation study once source imagery exists.
+The built-in ImageGen tool created the concept visualizations. The originals were converted to WebP, with three contact sheets cropped into individual frames. Replace these assets and the example email when studio material becomes available. The studio image is a workspace visualization. The Before & After section uses `public/images/ivory-before.webp` and `public/images/ivory.webp` as a labeled concept pair. Replace both with matched project photographs when available.
 
 ### ImageGen prompts
 
@@ -47,3 +47,5 @@ The built-in ImageGen tool created the concept visualizations. The originals wer
 6. Use case photorealistic-natural. FORMA architectural editorial detail photograph, landscape composition. View from just inside a contemporary minimalist oak forest retreat. Close architectural composition of a large deep oak window ledge, charcoal hand-thrown bowl and wool throw, weathered pale stone floor and soft evergreen forest beyond. Quiet sculptural framing, diffuse morning light and true textures. No people, no text.
 
 7. Use case photorealistic-natural. Landscape architectural editorial photograph of an interior design consultation table with two chairs, light linen curtain, unmarked small fabric swatches, layered oak stain samples and a lamp on walnut tabletop, shallow natural shadows and warm daylight. Residential studio mood, no people, no letters, no graphics.
+
+8. Use case: precise-object-edit. Edit target: the supplied Ivory Residence concept image. Create the matching before-renovation view. Lock the camera, exact framing, aspect ratio, perspective, daylight direction, window mullions, exterior trees, round columns and the arched doorway in exactly the same pixel positions for comparison. Change only the interiors: remove furniture, artwork and styling, use plain off-white walls, unfinished concrete flooring and unfinished plaster columns. Clean vacant pre-renovation condition, photoreal architectural photography. No people, text or watermark.

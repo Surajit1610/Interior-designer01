@@ -127,6 +127,13 @@ figcaption { margin-top: 8px; }
 .signature-detail img { object-position: 50% 53%; }
 .signature-detail figcaption { color: #d5cfc1; }
 
+.transformation-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 36px); }
+.transformation-grid .visual { aspect-ratio: 3 / 2; }
+.transformation-grid figcaption { padding-top: 10px; border-top: 1px solid var(--line); }
+@media (max-width: 680px) {
+  .transformation-grid { grid-template-columns: 1fr; gap: 24px; }
+}
+
 .services { background: #ece7dd; padding-block: clamp(60px, 7vw, 104px); }
 .services h2, .process h2, .journal h2, .studio h2 { font-size: clamp(43px, 5vw, 72px); }
 .services-grid { display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(25px, 6vw, 96px); align-items: start; margin-top: 32px; }

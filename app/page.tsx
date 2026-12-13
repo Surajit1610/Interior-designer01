@@ -69,6 +69,23 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="transformation band wrap" id="before-after" aria-labelledby="transformation-title">
+        <div className="section-head">
+          <h2 id="transformation-title">Before &amp; <em>After</em></h2>
+          <p>The Ivory Residence · AI concept visualization</p>
+        </div>
+        <div className="transformation-grid">
+          <figure>
+            <Visual image="ivory-before" alt="Vacant Ivory Residence concept with bare floors and unfinished plaster columns" sizes="(max-width: 680px) 90vw, 44vw" />
+            <figcaption>Before</figcaption>
+          </figure>
+          <figure>
+            <Visual image="ivory" alt={lead.alt} sizes="(max-width: 680px) 90vw, 44vw" />
+            <figcaption>After</figcaption>
+          </figure>
+        </div>
+      </section>
+
       <Services />
 
       <section className="process band wrap" aria-labelledby="process-title">
