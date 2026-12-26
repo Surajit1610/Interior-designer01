@@ -7,6 +7,6 @@ export function Visual({ image, alt, sizes, className = "", preload = false }: {
   className?: string;
   preload?: boolean;
 }) {
-  return <span className={`visual ${className}`}><Image src={`/images/${image}.webp`} alt={alt} sizes={sizes} fill preload={preload} /></span>;
+  return <span className={`visual ${className}`}><Image src={image.startsWith("/") || image.startsWith("https://") ? image : `/images/${image}.webp`} alt={alt} sizes={sizes} fill preload={preload} /></span>;
 }
 

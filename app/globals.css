@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+.contact-links { display: flex; flex-wrap: wrap; gap: 7px 22px; }
+.studio-contact { margin-top: 32px; padding-top: 22px; border-top: 1px solid currentColor; }
+.studio-contact h3 { font-size: 1.6rem; }
+.studio-contact-links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 8px; }
+.studio-contact-links a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; max-width: 100%; overflow-wrap: anywhere; text-decoration: underline; text-underline-offset: 4px; }
+.studio-location { margin-top: 16px; display: grid; gap: 6px; justify-items: start; }
+.studio-location address { font-style: normal; overflow-wrap: anywhere; }
+.budget-flow { min-width: 0; }
+.budget-inclusions { margin: 8px 0 0; list-style: disc inside; }
+.budget-result { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 20px; }
+.budget-result p { margin-block: 7px; }
+.budget-amount { font-size: clamp(27px, 3vw, 44px); line-height: 1.2; }
+.budget-result summary { display: inline-block; margin-block: 15px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+
+.contact h1 { font-size: clamp(48px, 6vw, 88px); line-height: .91; letter-spacing: -.05em; margin-block: 14px 18px; }
+.office-service-options { display: flex; flex-wrap: wrap; gap: 8px 19px; padding-block: 9px; min-width: 0; }
+.office-service-options legend { font-size: 13px; }
+.inquiry-form .office-check, .office-check { display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-height: 32px; }
+.inquiry-form .office-check input[type="checkbox"], .office-check input[type="checkbox"] { appearance: auto; min-height: 0; width: 16px; height: 16px; flex: none; accent-color: #a38864; }
+.office-confirmation { align-self: start; border: 1px solid currentColor; padding: 24px; overflow-wrap: anywhere; }
+
+.studio-wordmark-image { width: auto; max-width: min(160px, 38vw); height: 44px; object-fit: contain; }
+.public-project-detail h1 { margin: 16px 0 22px; font-size: clamp(3rem, 7vw, 7rem); line-height: .94; }
+.public-detail-text { max-width: 65ch; white-space: pre-line; margin-bottom: 16px; }
+.public-project-facts, .public-project-filters, .footer-business { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-block: 18px; }
+.public-project-facts dt { font-weight: 700; }
+.public-project-filters a, .footer-business a, .testimonial-grid a { text-decoration: underline; text-underline-offset: 4px; }
+.public-project-filters [aria-current] { font-weight: 700; }
+.public-project-cover { aspect-ratio: 1.65; margin-block: 24px; }
+.public-portfolio, .testimonial-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px,100%), 1fr)); gap: 24px; margin-block: 24px; }
+.public-portfolio .visual { aspect-ratio: 1.4; }
+.testimonial-grid figure { border-top: 1px solid var(--line); padding-top: 16px; }
+.testimonial-grid .visual { width: 72px; aspect-ratio: 1; margin-bottom: 12px; }
+.service-detail-link { display: inline-block; margin: 0 0 12px 36px; text-decoration: underline; text-underline-offset: 4px; }
+
 :root {
   --ivory: #f5f2eb;
   --limestone: #e5ddd0;
@@ -196,6 +231,8 @@ figcaption { margin-top: 8px; }
 .footer-top, .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 15px; }
 .footer-top p { font-size: 12px; overflow-wrap: anywhere; }
 .footer-top p span { color: var(--muted); }
+.footer-bottom { flex-wrap: wrap; }
+.footer-admin { text-decoration: underline; text-underline-offset: 4px; }
 .footer-signature { border-bottom: 1px solid var(--line); padding-block: 34px 22px; }
 .footer-signature .wordmark { font-size: clamp(66px, 18vw, 268px); }
 .footer-bottom { padding-top: 15px; color: var(--muted); }

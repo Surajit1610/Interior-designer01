@@ -2,4 +2,8 @@ node_modules
 .next
 .playwright-mcp
 *.tsbuildinfo
+.env*
+!.env.example
+.env*
+!.env.example
 

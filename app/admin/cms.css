@@ -1,0 +1,38 @@
+.cms-heading { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 12px 0 24px; }
+.cms-heading h1 { margin: 0; overflow-wrap: anywhere; }
+.cms-link { display: inline-block; padding-block: 9px; text-decoration: underline; text-underline-offset: 4px; }
+.cms-editor { max-width: 960px; margin-top: 18px; }
+.cms-fields { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 18px; min-width: 0; }
+.cms-fields label, .cms-media-row label { display: grid; gap: 6px; font-size: .875rem; font-weight: 600; }
+.cms-fields input:not([type=checkbox]), .cms-fields textarea, .cms-fields select { min-height: 44px; width: 100%; max-width: 100%; min-width: 0; border: 1px solid #c9c6c0; border-radius: 6px; background: white; padding: 7px 10px; }
+.cms-fields .cms-check { display: flex; align-items: center; gap: 9px; min-height: 44px; }
+.cms-fields .cms-check input { width: 18px; height: 18px; appearance: auto; }
+.cms-wide, .cms-media-picker { grid-column: 1/-1; min-width: 0; }
+.cms-media-picker { border: 1px solid #dfdad1; border-radius: 8px; padding: 12px; }
+.cms-media-picker legend { padding-inline: 4px; font-weight: 650; }
+.cms-media-row { display: grid; grid-template-columns: auto minmax(120px,1fr) auto; gap: 10px; align-items: center; margin-bottom: 12px; }
+.cms-thumb { width: 72px; height: 54px; object-fit: cover; border-radius: 4px; }
+.cms-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.cms-fields .cms-controls select { width: auto; max-width: 100%; }
+.cms-list { margin: 16px 0; padding: 0; list-style: none; }
+.cms-list li { display: flex; gap: 12px; flex-wrap: wrap; justify-content: space-between; align-items: center; min-height: 54px; border-bottom: 1px solid #dfdad1; padding: 8px 0; overflow-wrap: anywhere; }
+.cms-list a { text-decoration: underline; text-underline-offset: 3px; }
+.cms-success { color: #236039; }
+.cms-error { color: #8e2424; margin-bottom: 12px; }
+@media (max-width: 700px) { .cms-fields { grid-template-columns: 1fr; } .cms-media-row { grid-template-columns: auto minmax(0,1fr); } .cms-media-row .cms-controls { grid-column: 1/-1; } }
+
+.office-filter, .office-operations { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); align-items: start; gap: 16px; margin-block: 18px 24px; }
+.office-filter label, .office-admin-form label { display: grid; gap: 5px; font-size: .875rem; font-weight: 600; }
+.office-filter .office-check, .office-admin-form .office-check { display: flex; }
+.office-filter :is(input:not([type="checkbox"]), select), .office-admin-form :is(input:not([type="checkbox"]), select, textarea) { width: 100%; min-width: 0; min-height: 44px; border-radius: 6px; border: 1px solid #c9c6c0; padding: 6px 9px; background: white; }
+.office-filter-button { min-height: 44px; background: #262522; color: white; padding: 7px 12px; border-radius: 6px; }
+.office-table-wrap { max-width: 100%; overflow-x: auto; }
+.office-table { width: 100%; min-width: 620px; text-align: left; border-collapse: collapse; font-size: .875rem; }
+.office-table :is(th,td) { border-bottom: 1px solid #dfdad1; padding: 9px 10px; }
+.office-table small { display: block; color: #5c554b; overflow-wrap: anywhere; }
+.office-table a, .office-summary a { text-decoration: underline; text-underline-offset: 3px; }
+.office-summary { display: grid; gap: 5px; overflow-wrap: anywhere; }
+.office-operations section { border: 1px solid #dfdad1; padding: 14px; border-radius: 8px; min-width: 0; }
+.office-admin-form { display: grid; justify-items: start; gap: 9px; margin-block: 12px; min-width: 0; max-width: 960px; }
+.office-admin-form > :is(label, .cms-fields) { width: 100%; }
+.office-history { margin-block: 25px; overflow-wrap: anywhere; }

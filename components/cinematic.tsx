@@ -17,6 +17,7 @@ export function Cinematic() {
         .from(".hero-enter", { y: 8, opacity: 0.7, duration: 0.46, stagger: timing.stagger }, 0.18);
     });
     media.add("(min-width: 761px) and (prefers-reduced-motion: no-preference)", () => {
+      if (!document.querySelector(".signature-frame img")) return;
       gsap.fromTo(".signature-frame img", { scale: 1.1 }, {
         scale: 1,
         ease: "none",
@@ -28,6 +29,7 @@ export function Cinematic() {
         },
       });
 
+      if (!document.querySelector(".signature-detail")) return;
       gsap.timeline({
         defaults: { ease: "none" },
         scrollTrigger: {
