@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, LayoutDashboard } from "lucide-react";
+import { useRef } from "react";
+import { ArrowUpRight, LayoutDashboard, Users, CalendarDays, Calculator, Mail, Images, Tags, Layers, MessageSquare, Settings, ImageIcon, Menu, X } from "lucide-react";
 import { contentSections } from "../content/model";
 
 const sections = new Map([
@@ -12,13 +13,33 @@ const sections = new Map([
   ["media", "Media library"],
 ]);
 
+const icons = new Map([
+  ["leads", Users], ["consultations", CalendarDays], ["budget", Calculator], ["notifications", Mail],
+  ["projects", Images], ["categories", Tags], ["services", Layers], ["testimonials", MessageSquare],
+  ["settings", Settings], ["media", ImageIcon],
+]);
+
+export function MobileNavigation() {
+  const menu = useRef<HTMLDialogElement>(null);
+  return <div className="mobile-admin">
+    <button type="button" aria-haspopup="dialog" onClick={() => menu.current?.showModal()}><Menu size={19} /> Menu</button>
+    <dialog ref={menu} aria-label="Studio navigation">
+      <button type="button" onClick={() => menu.current?.close()}><X size={18} /> Close</button>
+      <div onClick={(event) => {
+        if (event.target instanceof Element && event.target.closest("a")) menu.current?.close();
+      }}><DashboardNavigation /></div>
+    </dialog>
+  </div>;
+}
+
 export function DashboardNavigation() {
   const path = usePathname();
-  return <nav aria-label="Dashboard navigation">
+  return <nav className="studio-nav" aria-label="Dashboard navigation">
     <Link href="/admin" aria-current={path === "/admin" ? "page" : undefined}><LayoutDashboard size={18} aria-hidden /> Overview</Link>
     {Array.from(sections, ([key, label]) => {
       const href = "/admin/" + key;
-      return <Link key={key} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>{label}</Link>;
+      const Icon = icons.get(key);
+      return <Link key={key} href={href} aria-current={path === href ? "page" : path.startsWith(href + "/") ? "location" : undefined}>{Icon && <Icon size={18} aria-hidden />}{label}</Link>;
     })}
     <Link href="/">View website <ArrowUpRight size={15} aria-hidden /></Link>
   </nav>;

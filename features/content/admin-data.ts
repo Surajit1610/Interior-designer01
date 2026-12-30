@@ -1,6 +1,7 @@
 import "server-only";
 import { ObjectId, type Document } from "mongodb";
 import { getDatabase } from "../../lib/db";
+import { imageResolver } from "./public-data";
 import { rawId } from "./input";
 import { contentSections, localImages, type ContentSection, type ImageReference } from "./model";
 
@@ -18,10 +19,30 @@ export async function adminRecord(section: ContentSection, id?: string) {
 export async function adminList(section: ContentSection, after?: string) {
   const db = await getDatabase();
   const cursor = rawId.safeParse(after);
-  return db.collection(contentSections[section].collection)
+  const rows = await db.collection(contentSections[section].collection)
     .find(cursor.success ? { _id: { $gt: new ObjectId(cursor.data) } } : {})
-    .project({ title: 1, name: 1, displayName: 1, slug: 1, status: 1, active: 1, published: 1 })
+    .project({ title: 1, name: 1, displayName: 1, slug: 1, status: 1, active: 1, published: 1,
+      categoryId: 1, location: 1, propertyType: 1, shortDescription: 1, description: 1,
+      content: 1, rating: 1, displayOrder: 1, cover: 1, image: 1, featured: 1 })
     .sort({ _id: 1 }).limit(31).toArray();
+
+  const ids = rows.map((row) => row._id);
+  const [resolve, categories, projectCounts] = await Promise.all([
+    imageResolver(db, rows.map((row) => row.cover ?? row.image)),
+    section === "projects" ? db.collection("projectCategories").find(
+      { _id: { $in: rows.map((row) => row.categoryId) } }, { projection: { name: 1 } },
+    ).toArray() : [],
+    section === "categories" ? db.collection("projects").aggregate<{ _id: ObjectId; count: number }>([
+      { $match: { categoryId: { $in: ids } } },
+      { $group: { _id: "$categoryId", count: { $sum: 1 } } },
+    ]).toArray() : [],
+  ]);
+  return rows.map((row) => ({
+    record: row,
+    thumbnail: resolve(row.cover ?? row.image),
+    category: categories.find((category) => category._id.equals(row.categoryId))?.name,
+    projectCount: projectCounts.find((group) => group._id.equals(row._id))?.count ?? 0,
+  }));
 }
 
 export async function editorChoices() {

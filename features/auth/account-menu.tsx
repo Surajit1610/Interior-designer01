@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ChevronDown, CircleUserRound } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { Button } from "../../components/ui/button";
@@ -22,8 +23,8 @@ export function AccountMenu({ name, canChangePassword }: { name: string; canChan
     }
   }
   return <details className="admin-account">
-    <summary>Account</summary>
-    <div><p>{name}</p>{canChangePassword && <Link className="cms-link block" href="/admin/account/password">Change password</Link>}
+    <summary><CircleUserRound size={18} aria-hidden />Account<ChevronDown size={15} aria-hidden /></summary>
+    <div><p>{name}</p>{canChangePassword && <Link className="cms-link block" onClick={(event) => event.currentTarget.closest("details")?.removeAttribute("open")} href="/admin/account/password">Change password</Link>}
       <Button disabled={pending} onClick={signOut}>{pending ? "Signing out…" : "Sign out"}</Button></div>
   </details>;
 }

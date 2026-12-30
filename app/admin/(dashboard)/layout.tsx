@@ -2,7 +2,7 @@ import Link from "next/link";
 import { requireAdminPage } from "../../../features/auth/authorization";
 import { AccountMenu } from "../../../features/auth/account-menu";
 import { readAuthConfig } from "../../../features/auth/config";
-import { DashboardBreadcrumbs, DashboardNavigation } from "../../../features/auth/dashboard-navigation";
+import { DashboardBreadcrumbs, DashboardNavigation, MobileNavigation } from "../../../features/auth/dashboard-navigation";
 
 export default async function DashboardLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAdminPage();
@@ -14,7 +14,8 @@ export default async function DashboardLayout({ children }: { children: React.Re
     </aside>
     <div className="admin-body">
       <header className="admin-top">
-        <Link href="/admin">Admin</Link>
+        <MobileNavigation />
+        <span className="workspace-name">Studio workspace</span>
         <AccountMenu name={user.name} canChangePassword={!demo} />
       </header>
       <main className="admin-main">

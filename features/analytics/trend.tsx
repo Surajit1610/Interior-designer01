@@ -9,7 +9,7 @@ export function EnquiryTrend({ data }: { data: { name: string; count: number }[]
       <XAxis dataKey="name" tickFormatter={(day: string) => day.slice(5)} minTickGap={20} tick={{ fontSize: 11 }} />
       <YAxis allowDecimals={false} width={36} tick={{ fontSize: 11 }} />
       <Tooltip />
-      <Line type="linear" dataKey="count" name="Enquiries" stroke="#705a42" strokeWidth={2}
+      <Line type="linear" dataKey="count" name="Enquiries" stroke="#315d52" strokeWidth={2}
         dot={data.length <= 14} isAnimationActive={false} />
     </LineChart>
   </ResponsiveContainer>;
